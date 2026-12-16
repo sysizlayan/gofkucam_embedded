@@ -11,34 +11,36 @@
 #include "esp_system.h"
 #include "nvs_flash.h"
 
-static constexpr const char *TAG = "mqtt_example";
+static constexpr const char* TAG = "mqtt_example";
 
 // ESP-IDF calls this entry point from C.
-extern "C" void app_main()
+extern "C" void
+app_main()
 {
-    ESP_LOGI(TAG, "[APP] Startup..");
-    ESP_LOGI(TAG, "[APP] Free memory: %" PRIu32 " bytes", esp_get_free_heap_size());
-    ESP_LOGI(TAG, "[APP] IDF version: %s", esp_get_idf_version());
+   ESP_LOGI(TAG, "[APP] Startup..");
+   ESP_LOGI(TAG, "[APP] Free memory: %" PRIu32 " bytes", esp_get_free_heap_size());
+   ESP_LOGI(TAG, "[APP] IDF version: %s", esp_get_idf_version());
 
-    esp_log_level_set("*", ESP_LOG_INFO);
+   esp_log_level_set("*", ESP_LOG_INFO);
 
-    ESP_ERROR_CHECK(nvs_flash_init());
-    ESP_ERROR_CHECK(esp_netif_init());
-    ESP_ERROR_CHECK(esp_event_loop_create_default());
+   ESP_ERROR_CHECK(nvs_flash_init());
+   ESP_ERROR_CHECK(esp_netif_init());
+   ESP_ERROR_CHECK(esp_event_loop_create_default());
 
-    static ConnectionHandler connection;
-    static GateController gate;
-    static MqttHandler mqtt(gate);
-    static HttpServer http(connection, mqtt, gate);
-    static TimeSync timeSync;
-    ESP_ERROR_CHECK(gate.initialize());
-    ESP_ERROR_CHECK(timeSync.initialize());
+   static ConnectionHandler connection;
+   static GateController gate;
+   static MqttHandler mqtt(gate);
+   static HttpServer http(connection, mqtt, gate);
+   static TimeSync timeSync;
 
-    connection.subscribe(&mqtt);
-    connection.subscribe(&timeSync);
-    mqtt.subscribe(&gate);
+   ESP_ERROR_CHECK(gate.initialize());
+   ESP_ERROR_CHECK(timeSync.initialize());
 
-    ESP_ERROR_CHECK(http.start());
-    ESP_ERROR_CHECK(mqtt.connect());
-    ESP_ERROR_CHECK(connection.connect());
+   connection.subscribe(&mqtt);
+   connection.subscribe(&timeSync);
+   mqtt.subscribe(&gate);
+
+   ESP_ERROR_CHECK(http.start());
+   ESP_ERROR_CHECK(mqtt.connect());
+   ESP_ERROR_CHECK(connection.connect());
 }

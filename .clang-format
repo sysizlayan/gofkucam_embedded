@@ -1,0 +1,7 @@
+BasedOnStyle: Mozilla
+IndentWidth: 3
+TabWidth: 3
+UseTab: Never
+ContinuationIndentWidth: 3
+ColumnLimit: 0
+SortIncludes: false
