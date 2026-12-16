@@ -1,4 +1,5 @@
-#pragma once
+#ifndef MAIN_INC_HTTPSERVER_HPP
+#define MAIN_INC_HTTPSERVER_HPP
 
 #include "ConnectionHandler.hpp"
 #include "MqttHandler.hpp"
@@ -28,3 +29,4 @@ class HttpServer
    GateController& m_gate;
    httpd_handle_t m_server = nullptr;
 };
+#endif /* MAIN_INC_HTTPSERVER_HPP */

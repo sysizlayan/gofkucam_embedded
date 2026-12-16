@@ -1,4 +1,5 @@
-#pragma once
+#ifndef MAIN_INC_CONNECTIONHANDLER_HPP
+#define MAIN_INC_CONNECTIONHANDLER_HPP
 
 #include "ActiveObject.hpp"
 #include "RecoveryTimer.hpp"
@@ -61,3 +62,4 @@ class ConnectionHandler : public ActiveObject<ConnectionEvent, ConnectionState, 
    Subject m_disconnectedSubject{ ObservedSignal::NetworkDisconnected };
    bool m_notifiedConnected = false;
 };
+#endif /* MAIN_INC_CONNECTIONHANDLER_HPP */

@@ -1,4 +1,5 @@
-#pragma once
+#ifndef MAIN_INC_GATECONTROLLER_HPP
+#define MAIN_INC_GATECONTROLLER_HPP
 
 #include "ActiveObject.hpp"
 #include "IObserver.hpp"
@@ -47,3 +48,4 @@ class GateController : public ActiveObject<GateEvent, GateState, 16>
    TickType_t event_wait_ticks() const override;
    void on_timeout() override;
 };
+#endif /* MAIN_INC_GATECONTROLLER_HPP */

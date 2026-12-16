@@ -1,4 +1,5 @@
-#pragma once
+#ifndef MAIN_INC_SUBJECT_HPP
+#define MAIN_INC_SUBJECT_HPP
 
 #include <algorithm>
 #include <vector>
@@ -30,3 +31,4 @@ class Subject : public ISubject
    ObservedPayload m_payload;
    std::vector<IObserver*> m_observers;
 };
+#endif /* MAIN_INC_SUBJECT_HPP */

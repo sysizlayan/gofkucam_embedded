@@ -1,4 +1,5 @@
-#pragma once
+#ifndef MAIN_INC_TIMESYNC_HPP
+#define MAIN_INC_TIMESYNC_HPP
 
 #include "IObserver.hpp"
 #include "esp_err.h"
@@ -26,3 +27,4 @@ class TimeSync : public IObserver
    bool m_initialized = false;
    bool m_running = false;
 };
+#endif /* MAIN_INC_TIMESYNC_HPP */

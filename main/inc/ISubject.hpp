@@ -1,4 +1,5 @@
-#pragma once
+#ifndef MAIN_INC_ISUBJECT_HPP
+#define MAIN_INC_ISUBJECT_HPP
 
 #include <memory>
 #include <vector>
@@ -20,3 +21,4 @@ class ISubject
 };
 
 using SubjectPtr = std::unique_ptr<ISubject>;
+#endif /* MAIN_INC_ISUBJECT_HPP */

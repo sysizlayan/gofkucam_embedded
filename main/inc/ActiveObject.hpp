@@ -1,4 +1,5 @@
-#pragma once
+#ifndef MAIN_INC_ACTIVEOBJECT_HPP
+#define MAIN_INC_ACTIVEOBJECT_HPP
 
 #include <atomic>
 #include <cstddef>
@@ -134,3 +135,4 @@ class ActiveObject
    std::atomic<TaskHandle_t> m_task{ nullptr };
    std::atomic<StateType> m_state;
 };
+#endif /* MAIN_INC_ACTIVEOBJECT_HPP */

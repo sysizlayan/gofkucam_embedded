@@ -1,4 +1,5 @@
-#pragma once
+#ifndef MAIN_INC_MQTTHANDLER_HPP
+#define MAIN_INC_MQTTHANDLER_HPP
 
 #include "ActiveObject.hpp"
 #include "GateController.hpp"
@@ -69,3 +70,4 @@ class MqttHandler : public ActiveObject<MqttEvent, MqttState, 16>
    int m_gateMessageLength = 0;
    int m_gateMessageReceived = 0;
 };
+#endif /* MAIN_INC_MQTTHANDLER_HPP */

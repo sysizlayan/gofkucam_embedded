@@ -1,4 +1,5 @@
-#pragma once
+#ifndef MAIN_INC_SERVOMOTOR_HPP
+#define MAIN_INC_SERVOMOTOR_HPP
 
 #include "esp_err.h"
 
@@ -20,3 +21,4 @@ class ServoMotor
  private:
    servo_t* m_handle = nullptr;
 };
+#endif /* MAIN_INC_SERVOMOTOR_HPP */

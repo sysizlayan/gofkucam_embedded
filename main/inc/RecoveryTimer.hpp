@@ -1,4 +1,5 @@
-#pragma once
+#ifndef MAIN_INC_RECOVERYTIMER_HPP
+#define MAIN_INC_RECOVERYTIMER_HPP
 
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
@@ -38,3 +39,4 @@ class RecoveryTimer
    TickType_t m_duration = portMAX_DELAY;
    unsigned m_backoffMs = 1000;
 };
+#endif /* MAIN_INC_RECOVERYTIMER_HPP */

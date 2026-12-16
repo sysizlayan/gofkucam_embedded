@@ -1,4 +1,5 @@
-#pragma once
+#ifndef MAIN_INC_IOBSERVER_HPP
+#define MAIN_INC_IOBSERVER_HPP
 
 #include <variant>
 
@@ -23,3 +24,4 @@ class IObserver
 
    virtual void update(ObservedSignal signal, const ObservedPayload& payload = {}) = 0;
 };
+#endif /* MAIN_INC_IOBSERVER_HPP */
